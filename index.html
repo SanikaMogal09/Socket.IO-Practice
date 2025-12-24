@@ -1,0 +1,32 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket.io</title>
+</head>
+<body>
+    <h1>Socket.io</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut vel sint ducimus dolorum enim porro libero ex, vitae nulla beatae doloribus consequuntur! Maiores, incidunt sapiente eum similique at sequi a.</p>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module">
+        const socket = io();
+
+        // socket.on("connect",()=>{
+        //     console.log("Connected to Client ");
+        //     // disconnect from server after 5 minutes
+        //     setTimeout(() => {
+        //         socket.disconnect()
+        //     }, 5000);
+        // })
+        socket.on("connect",()=>{console.log("Connected to Client ");})
+
+        // socket.on('message',(message)=>{console.log(message)}) Receive data from server
+
+        socket.emit('cmessages',"This message is comming from the client side")
+
+        socket.on("disconnect",()=>{console.log("Disonnected From Client ")})
+
+    </script>
+</body>
+</html>
